@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   android:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -46,6 +46,11 @@ jobs:
 
       - name: Build Android APK and bundle
         run: ./.ci/scripts/android/build.sh
+
+      - name: Show dependency failure details
+        if: failure()
+        run: |
+          find src/android/app/.cxx -name 'vcpkg-manifest-install.log' -type f -print -exec tail -n 160 {} \\; || true
 
       - name: Collect build artifacts
         run: ./.ci/scripts/android/upload.sh
