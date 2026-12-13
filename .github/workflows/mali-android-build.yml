@@ -42,7 +42,9 @@ jobs:
       - name: Install native build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y ccache apksigner glslang-dev glslang-tools
+          sudo apt-get install -y ccache apksigner glslang-dev glslang-tools python3-pip
+          python3 -m pip install --user cmake==4.2.3
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - name: Build Android APK and bundle
         run: ./.ci/scripts/android/build.sh
