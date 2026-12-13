@@ -1,0 +1,59 @@
+# SPDX-FileCopyrightText: 2023 yuzu Emulator Project
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+name: Mali Android build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - mali-g57-stability
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: temurin
+
+      - name: Cache Gradle and ccache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            ~/.ccache
+          key: ${{ runner.os }}-mali-android-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-mali-android-
+
+      - name: Install native build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ccache apksigner glslang-dev glslang-tools
+
+      - name: Build Android APK and bundle
+        run: ./.ci/scripts/android/build.sh
+
+      - name: Collect build artifacts
+        run: ./.ci/scripts/android/upload.sh
+
+      - name: Upload APK and AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: yuzu-android-mali-${{ github.sha }}
+          path: artifacts/*
+          if-no-files-found: error
+          retention-days: 14
