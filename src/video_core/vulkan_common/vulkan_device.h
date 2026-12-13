@@ -688,7 +688,10 @@ public:
     }
 
     bool SupportsMultiViewport() const {
-        return features2.features.multiViewport;
+        // ARM proprietary Vulkan drivers (Mali) can advertise multiViewport while
+        // not supporting the feature reliably. Keep it disabled on those drivers.
+        return features2.features.multiViewport &&
+               properties.driver.driverID != VK_DRIVER_ID_ARM_PROPRIETARY;
     }
 
     [[nodiscard]] static constexpr bool CheckBrokenCompute(VkDriverId driver_id,
