@@ -176,7 +176,7 @@ android {
                     "-DYUZU_USE_BUNDLED_FFMPEG=ON",
                     "-DYUZU_ENABLE_LTO=ON",
                     "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
-                    " -DCMAKE_C_FLAGS=-Wno-error"
+                    "-DCMAKE_C_FLAGS=-Wno-error"
                 )
 
                 abiFilters("arm64-v8a", "x86_64")
