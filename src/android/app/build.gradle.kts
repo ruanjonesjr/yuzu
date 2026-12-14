@@ -175,7 +175,9 @@ android {
                     "-DYUZU_USE_BUNDLED_VCPKG=ON",
                     "-DYUZU_USE_BUNDLED_FFMPEG=ON",
                     "-DYUZU_ENABLE_LTO=ON",
-                    "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+                    "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+                    "-DCMAKE_C_FLAGS=-Wno-error=documentation",
+                    "-DCMAKE_CXX_FLAGS=-Wno-error=documentation"
                 )
 
                 abiFilters("arm64-v8a", "x86_64")
