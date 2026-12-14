@@ -8,6 +8,7 @@ on:
       - "src/**"
       - "externals/**"
       - "CMakeLists.txt"
+      - "vcpkg.json"
       - ".github/workflows/android-build-fork.yml"
 
 permissions:
