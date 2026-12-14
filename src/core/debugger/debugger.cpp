@@ -161,7 +161,6 @@ private:
             .info{},
             .active_thread{},
             .client_data{},
-            .pipe_data{},
         };
 
         // Set up the client signals for new data.
