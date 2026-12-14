@@ -45,6 +45,9 @@ jobs:
           sudo apt-get install -y ccache glslang-dev glslang-tools
 
       - name: Build release APK
+        env:
+          CFLAGS: -Wno-error=documentation
+          CXXFLAGS: -Wno-error=documentation
         run: |
           chmod +x src/android/gradlew
           cd src/android
