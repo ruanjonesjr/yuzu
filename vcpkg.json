@@ -16,7 +16,10 @@
         "boost-icl",
         "boost-intrusive",
         "boost-mpl",
-        "boost-process",
+        {
+            "name": "boost-process",
+            "platform": "!android"
+        },
         "boost-range",
         "boost-spirit",
         "boost-test",
@@ -31,7 +34,9 @@
     "features": {
         "yuzu-tests": {
             "description": "Compile tests",
-            "dependencies": [ "catch2" ]
+            "dependencies": [
+                "catch2"
+            ]
         },
         "web-service": {
             "description": "Enable web services (telemetry, etc.)",
