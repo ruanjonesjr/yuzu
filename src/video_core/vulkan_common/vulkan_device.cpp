@@ -516,6 +516,11 @@ Device::Device(VkInstance instance_, vk::PhysicalDevice physical_, VkSurfaceKHR 
     if (is_arm) {
         must_emulate_scaled_formats = true;
 
+        // Mali drivers advertise multiViewport, but their implementation is not reliable.
+        // Keep the feature disabled to use Yuzu's single-viewport rendering path.
+        LOG_WARNING(Render_Vulkan, "Mali drivers have unreliable multi-viewport rendering");
+        features.features.multiViewport = false;
+
         LOG_WARNING(Render_Vulkan, "ARM drivers have broken VK_EXT_extended_dynamic_state");
         RemoveExtensionFeature(extensions.extended_dynamic_state, features.extended_dynamic_state,
                                VK_EXT_EXTENDED_DYNAMIC_STATE_EXTENSION_NAME);
