@@ -16,10 +16,7 @@
         "boost-icl",
         "boost-intrusive",
         "boost-mpl",
-        {
-            "name": "boost-process",
-            "platform": "!android"
-        },
+        "boost-process",
         "boost-range",
         "boost-spirit",
         "boost-test",
