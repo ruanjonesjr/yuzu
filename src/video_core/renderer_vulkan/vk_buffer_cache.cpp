@@ -138,11 +138,22 @@ public:
     virtual ~QuadIndexBuffer() = default;
 
     void UpdateBuffer(u32 num_indices_) {
+        // Release buffers whose last GPU submission has completed. Keeping old buffers
+        // alive until their timeline tick is free avoids destroying resources still in use.
+        std::erase_if(retired_buffers, [this](const auto& entry) {
+            return scheduler.IsFree(entry.first);
+        });
+
         if (num_indices_ <= num_indices) {
             return;
         }
 
-        scheduler.Finish();
+        // Submit queued work without stalling the CPU for the GPU. The previous index
+        // buffer is retired against this submission's timeline tick below.
+        if (buffer) {
+            const u64 retire_tick = scheduler.Flush();
+            retired_buffers.emplace_back(retire_tick, std::move(buffer));
+        }
 
         num_indices = num_indices_;
         index_type = IndexTypeFromNumElements(device, num_indices);
@@ -235,6 +246,7 @@ protected:
     StagingBufferPool& staging_pool;
 
     vk::Buffer buffer{};
+    std::vector<std::pair<u64, vk::Buffer>> retired_buffers;
     MemoryCommit memory_commit{};
     VkIndexType index_type{};
     u32 num_indices = 0;
