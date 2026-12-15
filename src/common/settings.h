@@ -280,7 +280,7 @@ struct Values {
         linkage, true, "use_asynchronous_gpu_emulation", Category::Renderer};
     SwitchableSetting<AstcDecodeMode, true> accelerate_astc{linkage,
 #ifdef ANDROID
-                                                            AstcDecodeMode::Cpu,
+                                                            AstcDecodeMode::CpuAsynchronous,
 #else
                                                             AstcDecodeMode::Gpu,
 #endif
@@ -417,8 +417,14 @@ struct Values {
 #endif
                                                   "use_reactive_flushing",
                                                   Category::RendererAdvanced};
-    SwitchableSetting<bool> use_asynchronous_shaders{linkage, false, "use_asynchronous_shaders",
-                                                     Category::RendererAdvanced};
+    SwitchableSetting<bool> use_asynchronous_shaders{
+        linkage,
+#ifdef ANDROID
+        true,
+#else
+        false,
+#endif
+        "use_asynchronous_shaders", Category::RendererAdvanced};
     SwitchableSetting<bool> use_fast_gpu_time{
         linkage, true, "use_fast_gpu_time", Category::RendererAdvanced, Specialization::Default,
         true,    true};
