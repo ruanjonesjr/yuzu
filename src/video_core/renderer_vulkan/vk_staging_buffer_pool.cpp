@@ -25,7 +25,13 @@ using namespace Common::Literals;
 // Maximum potential alignment of a Vulkan buffer
 constexpr VkDeviceSize MAX_ALIGNMENT = 256;
 // Stream buffer size in bytes
+#if ANDROID
+// Mobile GPUs share system memory with the CPU. Keep the persistent upload ring
+// smaller so the renderer does not reserve 128 MiB on every Android device.
+constexpr VkDeviceSize MAX_STREAM_BUFFER_SIZE = 64_MiB;
+#else
 constexpr VkDeviceSize MAX_STREAM_BUFFER_SIZE = 128_MiB;
+#endif
 
 size_t GetStreamBufferSize(const Device& device) {
     VkDeviceSize size{0};
