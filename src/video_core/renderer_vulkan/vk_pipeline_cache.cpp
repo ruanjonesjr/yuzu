@@ -272,10 +272,7 @@ size_t GetTotalPipelineWorkers() {
     if (max_core_threads <= free_cores) {
         return 1ULL;
     }
-    // Mid-range Android SoCs share CPU time between emulation, the GPU driver,
-    // and shader compilation. Keep pipeline compilation bounded so it does not
-    // starve the emulation and Vulkan submission threads on devices such as Mali-G57.
-    return std::min<size_t>(max_core_threads - free_cores, 2ULL);
+    return max_core_threads - free_cores;
 #else
     return max_core_threads;
 #endif
