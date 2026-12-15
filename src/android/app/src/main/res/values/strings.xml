@@ -401,6 +401,9 @@
     <string name="preferences_system">System</string>
     <string name="preferences_system_description">Docked mode, region, language</string>
     <string name="preferences_graphics">Graphics</string>
+    <string name="mali_settings">Mali GPU</string>
+    <string name="mali_settings_description">Graphics options focused on reducing GPU load and memory pressure on Mali devices</string>
+    <string name="mali_profile_header">Mali performance controls</string>
     <string name="preferences_graphics_description">Accuracy level, resolution, shader cache</string>
     <string name="preferences_audio">Audio</string>
     <string name="preferences_audio_description">Output engine, volume</string>
