@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <array>
 #include <cstring>
+#include <limits>
 #include <span>
 #include <utility>
 #include <vector>
@@ -145,9 +146,19 @@ public:
             return scheduler.IsFree(entry.first);
         });
 
-        if (num_indices_ <= num_indices) {
+        num_indices = num_indices_;
+        if (num_indices <= buffer_capacity_indices) {
             return;
         }
+
+        // Grow geometrically to avoid reallocating the index LUT for every small increase.
+        // The logical index count remains separate from the allocated capacity.
+        const u64 grown_capacity = std::max<u64>(
+            256, static_cast<u64>(buffer_capacity_indices) +
+                     static_cast<u64>(buffer_capacity_indices) / 2);
+        buffer_capacity_indices =
+            static_cast<u32>(std::min<u64>(std::numeric_limits<u32>::max(),
+                                           std::max<u64>(num_indices, grown_capacity)));
 
         // Submit queued work without stalling the CPU for the GPU. The previous index
         // buffer is retired against this submission's timeline tick below.
@@ -156,10 +167,9 @@ public:
             retired_buffers.emplace_back(retire_tick, std::move(buffer));
         }
 
-        num_indices = num_indices_;
-        index_type = IndexTypeFromNumElements(device, num_indices);
+        index_type = IndexTypeFromNumElements(device, buffer_capacity_indices);
 
-        const u32 num_quads = GetQuadsNum(num_indices);
+        const u32 num_quads = GetQuadsNum(buffer_capacity_indices);
         const u32 num_triangle_indices = num_quads * 6;
         const u32 num_first_offset_copies = 4;
         const size_t bytes_per_index = BytesPerIndex(index_type);
@@ -228,7 +238,8 @@ public:
 
     void BindBuffer(u32 first) {
         const VkIndexType index_type_ = index_type;
-        const size_t sub_first_offset = static_cast<size_t>(first % 4) * GetQuadsNum(num_indices);
+        const size_t sub_first_offset =
+            static_cast<size_t>(first % 4) * GetQuadsNum(buffer_capacity_indices);
         const size_t offset =
             (sub_first_offset + GetQuadsNum(first)) * 6ULL * BytesPerIndex(index_type);
         scheduler.Record([buffer_ = *buffer, index_type_, offset](vk::CommandBuffer cmdbuf) {
@@ -251,6 +262,7 @@ protected:
     MemoryCommit memory_commit{};
     VkIndexType index_type{};
     u32 num_indices = 0;
+    u32 buffer_capacity_indices = 0;
 };
 
 class QuadArrayIndexBuffer : public QuadIndexBuffer {
