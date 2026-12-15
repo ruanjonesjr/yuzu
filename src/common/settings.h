@@ -289,9 +289,14 @@ struct Values {
                                                             "accelerate_astc",
                                                             Category::Renderer};
     SwitchableSetting<VSyncMode, true> vsync_mode{
-        linkage,     VSyncMode::Fifo,    VSyncMode::Immediate,        VSyncMode::FifoRelaxed,
-        "use_vsync", Category::Renderer, Specialization::RuntimeList, true,
-        true};
+        linkage,
+#ifdef ANDROID
+        VSyncMode::Immediate,
+#else
+        VSyncMode::Fifo,
+#endif
+        VSyncMode::Immediate, VSyncMode::FifoRelaxed, "use_vsync",
+        Category::Renderer, Specialization::RuntimeList, true, true};
     SwitchableSetting<NvdecEmulation> nvdec_emulation{linkage, NvdecEmulation::Gpu,
                                                       "nvdec_emulation", Category::Renderer};
     // *nix platforms may have issues with the borderless windowed fullscreen mode.
