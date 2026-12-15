@@ -320,10 +320,20 @@ struct Values {
                                                       true};
 
     ResolutionScalingInfo resolution_info{};
-    SwitchableSetting<ResolutionSetup> resolution_setup{linkage, ResolutionSetup::Res1X,
-                                                        "resolution_setup", Category::Renderer};
+    SwitchableSetting<ResolutionSetup> resolution_setup{
+        linkage,
+#ifdef ANDROID
+        ResolutionSetup::Res1_2X,
+#else
+        ResolutionSetup::Res1X,
+#endif
+        "resolution_setup", Category::Renderer};
     SwitchableSetting<ScalingFilter> scaling_filter{linkage,
+#ifdef ANDROID
+                                                    ScalingFilter::NearestNeighbor,
+#else
                                                     ScalingFilter::Bilinear,
+#endif
                                                     "scaling_filter",
                                                     Category::Renderer,
                                                     Specialization::Default,
