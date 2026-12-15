@@ -86,6 +86,7 @@ class SettingsFragmentPresenter(
             MenuTag.SECTION_ROOT -> addConfigSettings(sl)
             MenuTag.SECTION_SYSTEM -> addSystemSettings(sl)
             MenuTag.SECTION_RENDERER -> addGraphicsSettings(sl)
+            MenuTag.SECTION_MALI -> addMaliSettings(sl)
             MenuTag.SECTION_AUDIO -> addAudioSettings(sl)
             MenuTag.SECTION_INPUT -> addInputSettings(sl)
             MenuTag.SECTION_INPUT_PLAYER_ONE -> addInputPlayer(sl, 0)
@@ -123,6 +124,14 @@ class SettingsFragmentPresenter(
                     descriptionId = R.string.preferences_graphics_description,
                     iconId = R.drawable.ic_graphics,
                     menuKey = MenuTag.SECTION_RENDERER
+                )
+            )
+            add(
+                SubmenuSetting(
+                    titleId = R.string.mali_settings,
+                    descriptionId = R.string.mali_settings_description,
+                    iconId = R.drawable.ic_graphics,
+                    menuKey = MenuTag.SECTION_MALI
                 )
             )
             add(
@@ -180,6 +189,21 @@ class SettingsFragmentPresenter(
             add(BooleanSetting.PICTURE_IN_PICTURE.key)
             add(BooleanSetting.RENDERER_USE_DISK_SHADER_CACHE.key)
             add(BooleanSetting.RENDERER_FORCE_MAX_CLOCK.key)
+            add(BooleanSetting.RENDERER_ASYNCHRONOUS_SHADERS.key)
+            add(BooleanSetting.RENDERER_REACTIVE_FLUSHING.key)
+        }
+    }
+
+    private fun addMaliSettings(sl: ArrayList<SettingsItem>) {
+        sl.apply {
+            add(HeaderSetting(titleId = R.string.mali_profile_header))
+            add(IntSetting.RENDERER_RESOLUTION.key)
+            add(IntSetting.RENDERER_ACCURACY.key)
+            add(IntSetting.RENDERER_VSYNC.key)
+            add(IntSetting.RENDERER_SCALING_FILTER.key)
+            add(IntSetting.RENDERER_ANTI_ALIASING.key)
+            add(IntSetting.MAX_ANISOTROPY.key)
+            add(BooleanSetting.RENDERER_USE_DISK_SHADER_CACHE.key)
             add(BooleanSetting.RENDERER_ASYNCHRONOUS_SHADERS.key)
             add(BooleanSetting.RENDERER_REACTIVE_FLUSHING.key)
         }
