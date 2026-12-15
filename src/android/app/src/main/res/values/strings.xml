@@ -404,6 +404,9 @@
     <string name="mali_settings">Mali GPU</string>
     <string name="mali_settings_description">Graphics options focused on reducing GPU load and memory pressure on Mali devices</string>
     <string name="mali_profile_header">Mali performance controls</string>
+    <string name="mali_apply_profile">Apply lightweight Mali profile</string>
+    <string name="mali_apply_profile_description">Set low rendering resolution, disable extra image effects, and enable shader caching for lower GPU load</string>
+    <string name="mali_profile_applied">Mali profile applied and saved</string>
     <string name="preferences_graphics_description">Accuracy level, resolution, shader cache</string>
     <string name="preferences_audio">Audio</string>
     <string name="preferences_audio_description">Output engine, volume</string>
