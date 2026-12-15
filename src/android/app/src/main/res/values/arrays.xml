@@ -92,6 +92,7 @@
         <item>@string/resolution_two</item>
         <item>@string/resolution_three</item>
         <item>@string/resolution_four</item>
+        <item>@string/resolution_quarter</item>
     </string-array>
 
     <string-array name="rendererVSyncNames">
@@ -108,6 +109,7 @@
         <item>3</item>
         <item>4</item>
         <item>5</item>
+        <item>11</item>
     </integer-array>
 
     <integer-array name="rendererVSyncValues">
