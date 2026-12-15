@@ -196,6 +196,29 @@ class SettingsFragmentPresenter(
 
     private fun addMaliSettings(sl: ArrayList<SettingsItem>) {
         sl.apply {
+            add(
+                RunnableSetting(
+                    titleId = R.string.mali_apply_profile,
+                    descriptionId = R.string.mali_apply_profile_description,
+                    isRunnable = !NativeLibrary.isRunning(),
+                    iconId = R.drawable.ic_graphics
+                ) {
+                    IntSetting.RENDERER_RESOLUTION.setInt(11)
+                    IntSetting.RENDERER_ACCURACY.setInt(0)
+                    IntSetting.RENDERER_SCALING_FILTER.setInt(0)
+                    IntSetting.RENDERER_ANTI_ALIASING.setInt(0)
+                    IntSetting.MAX_ANISOTROPY.setInt(0)
+                    BooleanSetting.RENDERER_USE_DISK_SHADER_CACHE.setBoolean(true)
+                    BooleanSetting.RENDERER_ASYNCHRONOUS_SHADERS.setBoolean(true)
+                    if (NativeConfig.isPerGameConfigLoaded()) {
+                        NativeConfig.savePerGameConfig()
+                    } else {
+                        NativeConfig.saveGlobalConfig()
+                    }
+                    settingsViewModel.setShouldReloadSettingsList(true)
+                    Toast.makeText(context, R.string.mali_profile_applied, Toast.LENGTH_SHORT).show()
+                }
+            )
             add(HeaderSetting(titleId = R.string.mali_profile_header))
             add(IntSetting.RENDERER_RESOLUTION.key)
             add(IntSetting.RENDERER_ACCURACY.key)
